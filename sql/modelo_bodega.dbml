@@ -1,0 +1,75 @@
+// Bodega de datos – Homicidios en Colombia 2020-2025 (Grupo 1)
+// Fuente editable del diagrama: pegar en https://dbdiagram.io
+// Debe mantenerse sincronizado con sql/ddl_bodega.sql
+
+Project homicidios_dw {
+  database_type: 'PostgreSQL'
+  Note: 'Esquema estrella en el schema dw. Grano del hecho: 1 registro del reporte oficial (fecha x municipio x zona x sexo x arma x modalidad x delito).'
+}
+
+Table dw.dim_fecha {
+  fecha_key integer [pk, note: 'AAAAMMDD']
+  fecha date [not null, unique]
+  anio smallint [not null]
+  semestre smallint [not null]
+  trimestre smallint [not null]
+  mes smallint [not null]
+  nombre_mes varchar(10) [not null]
+  dia smallint [not null]
+  dia_semana smallint [not null, note: 'ISO: 1 = lunes ... 7 = domingo']
+  nombre_dia varchar(10) [not null]
+  es_fin_semana boolean [not null]
+  es_festivo boolean [not null]
+  nombre_festivo varchar(80)
+  en_cobertura boolean [not null, note: 'La fuente trae datos ese día (días 1-12)']
+}
+
+Table dw.dim_municipio {
+  municipio_key integer [pk]
+  cod_muni integer [not null, unique, note: 'DIVIPOLA']
+  municipio varchar(60) [not null]
+  cod_depto smallint [not null]
+  departamento varchar(40) [not null]
+  region varchar(20) [not null]
+}
+
+Table dw.dim_zona {
+  zona_key smallint [pk]
+  zona varchar(10) [not null, unique]
+}
+
+Table dw.dim_sexo {
+  sexo_key smallint [pk]
+  sexo varchar(20) [not null, unique]
+}
+
+Table dw.dim_arma {
+  arma_key smallint [pk]
+  arma_medio varchar(50) [not null, unique]
+  categoria_arma varchar(20) [not null]
+}
+
+Table dw.dim_modalidad {
+  modalidad_key smallint [pk]
+  modalidad varchar(60) [not null, unique]
+  categoria_modalidad varchar(40) [not null]
+}
+
+Table dw.dim_delito {
+  delito_key smallint [pk]
+  tipo_delito varchar(40) [not null, unique]
+  es_feminicidio boolean [not null]
+}
+
+Table dw.fact_homicidio {
+  homicidio_id integer [pk]
+  fecha_key integer [not null, ref: > dw.dim_fecha.fecha_key]
+  municipio_key integer [not null, ref: > dw.dim_municipio.municipio_key]
+  zona_key smallint [not null, ref: > dw.dim_zona.zona_key]
+  sexo_key smallint [not null, ref: > dw.dim_sexo.sexo_key]
+  arma_key smallint [not null, ref: > dw.dim_arma.arma_key]
+  modalidad_key smallint [not null, ref: > dw.dim_modalidad.modalidad_key]
+  delito_key smallint [not null, ref: > dw.dim_delito.delito_key]
+  registro_hash char(40) [not null, unique, note: 'Dimensión degenerada']
+  cantidad smallint [not null, note: 'Medida aditiva: número de víctimas']
+}
