@@ -1,7 +1,7 @@
 """Genera el diagrama del modelo dimensional (esquema estrella) en PDF y PNG.
 
 Uso (desde la raíz del repo):
-    python scripts/generar_diagrama.py
+    python avances/generar_diagrama.py
 """
 from pathlib import Path
 import textwrap
@@ -11,8 +11,8 @@ from matplotlib.backends.backend_pdf import PdfPages
 from matplotlib.patches import FancyBboxPatch
 
 RAIZ = Path(__file__).resolve().parents[1]
-SALIDA_PDF = RAIZ / "entrega" / "fase_a_diseño_borrador.pdf"
-SALIDA_PNG = RAIZ / "entrega" / "figuras" / "modelo_dimensional.png"
+SALIDA_PDF = RAIZ / "avances" / "fase_a_diseño_borrador.pdf"
+SALIDA_PNG = RAIZ / "avances" / "figuras" / "modelo_dimensional.png"
 
 INTEGRANTES = (
     "Grupo 1: Bryan Steven Panesso Avila (2380701) · Andrés Felipe Castrillón Martínez (2380664) · "
