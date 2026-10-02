@@ -41,8 +41,11 @@
 ├── data/raw/             # Dataset crudo (xlsx + csv)
 ├── src/
 │   └── conexion.py       # Engine de SQLAlchemy desde .env, con mensajes de error claros
-├── sql/                  # DDL de la bodega y consultas analíticas (.sql)
-├── scripts/              # Generación del diagrama, del informe y del zip de entrega
+├── sql/
+│   ├── ddl_bodega.sql    # DDL del esquema dw (PK, FK, UNIQUE, CHECK, índices)
+│   └── modelo_bodega.dbml  # Fuente editable del diagrama (dbdiagram.io)
+├── scripts/
+│   └── generar_fase_a.py # Genera diagrama_bodega.png y fase_a_diseño.pdf
 ├── entrega/              # Entregables del Proyecto 1
 │   ├── fase_a_diseño.pdf
 │   ├── diagrama_bodega.png
