@@ -1,0 +1,73 @@
+// Modelo dimensional – Homicidios en Colombia 2020-2025 (Grupo 1)
+// Pegar en https://dbdiagram.io para editar el diagrama.
+
+Project homicidios_dw {
+  database_type: 'SQLite'
+  Note: 'Esquema estrella. Grano del hecho: 1 registro del reporte oficial (fecha x municipio x zona x sexo x arma x modalidad x delito).'
+}
+
+Table dim_fecha {
+  fecha_key int [pk, note: 'AAAAMMDD']
+  fecha date
+  anio int
+  semestre int
+  trimestre int
+  mes int
+  nombre_mes varchar
+  dia int
+  dia_semana int [note: '0 = lunes ... 6 = domingo']
+  nombre_dia varchar
+  es_fin_semana boolean
+  es_festivo boolean
+  en_cobertura boolean [note: 'Día presente en la fuente (días 1-12 de cada mes)']
+}
+
+Table dim_municipio {
+  municipio_key int [pk]
+  cod_muni int [unique, note: 'Código DIVIPOLA']
+  municipio varchar
+  cod_depto int
+  departamento varchar
+  region varchar
+}
+
+Table dim_zona {
+  zona_key int [pk]
+  zona varchar [unique]
+}
+
+Table dim_sexo {
+  sexo_key int [pk]
+  sexo varchar [unique]
+}
+
+Table dim_arma {
+  arma_key int [pk]
+  arma_medio varchar [unique]
+  categoria_arma varchar
+}
+
+Table dim_modalidad {
+  modalidad_key int [pk]
+  modalidad varchar [unique]
+  categoria_modalidad varchar
+}
+
+Table dim_delito {
+  delito_key int [pk]
+  tipo_delito varchar [unique]
+  es_feminicidio boolean
+}
+
+Table fact_homicidio {
+  homicidio_id int [pk]
+  fecha_key int [ref: > dim_fecha.fecha_key]
+  municipio_key int [ref: > dim_municipio.municipio_key]
+  zona_key int [ref: > dim_zona.zona_key]
+  sexo_key int [ref: > dim_sexo.sexo_key]
+  arma_key int [ref: > dim_arma.arma_key]
+  modalidad_key int [ref: > dim_modalidad.modalidad_key]
+  delito_key int [ref: > dim_delito.delito_key]
+  registro_hash varchar [unique, note: 'Dimensión degenerada para carga incremental']
+  cantidad int [note: 'Medida aditiva: número de víctimas']
+}
