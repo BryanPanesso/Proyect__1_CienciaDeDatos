@@ -40,10 +40,12 @@
 ├── requirements.txt
 ├── data/raw/             # Dataset crudo (xlsx + csv)
 ├── src/
-│   └── conexion.py       # Engine de SQLAlchemy desde .env, con mensajes de error claros
+│   ├── conexion.py       # Engine de SQLAlchemy desde .env, con mensajes de error claros
+│   └── consultas.py      # Lee y ejecuta las consultas de sql/consultas (Fases C y D)
 ├── sql/
 │   ├── ddl_bodega.sql    # DDL del esquema dw (PK, FK, UNIQUE, CHECK, índices)
-│   └── modelo_bodega.dbml  # Fuente editable del diagrama (dbdiagram.io)
+│   ├── modelo_bodega.dbml  # Fuente editable del diagrama (dbdiagram.io)
+│   └── consultas/        # q1..q6: las 6 consultas analíticas
 ├── scripts/
 │   └── generar_fase_a.py # Genera diagrama_bodega.png y fase_a_diseño.pdf
 ├── entrega/              # Entregables del Proyecto 1
