@@ -1,9 +1,22 @@
+# Credenciales (solo se sube .env.example)
+.env
+.env.*
+!.env.example
+
+# Python / Jupyter
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
 .venv/
 venv/
-.env
+
+# Artefactos generados
+*.sqlite
+*.db
+data/processed/
+grupo-*-p1.zip
+
+# Editores y sistema
 .vscode/
 .idea/
 ~$*.xlsx
