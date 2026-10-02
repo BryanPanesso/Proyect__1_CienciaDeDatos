@@ -105,6 +105,12 @@ def obtener_engine(verbose: bool = True) -> Engine:
         raise ErrorConexion(f"Error de SQLAlchemy al conectar: {error}") from None
 
     if verbose:
-        print(f"Conectado a {url.render_as_string(hide_password=True)}")
-        print(f"Servidor: {version.split(',')[0]}")
+        # Las salidas de los notebooks se suben al repo: no se muestran usuario ni host completos
+        print(f"✔ Conectado a la base '{url.database}' en {_enmascarar_host(url.host)}")
+        print(f"  Servidor: {version.split(' on ')[0]}")
     return engine
+
+
+def _enmascarar_host(host: str) -> str:
+    partes = host.split(".")
+    return host if len(partes) <= 2 else "***." + ".".join(partes[-2:])
