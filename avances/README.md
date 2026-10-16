@@ -1,6 +1,6 @@
 # Avances del proyecto (historial)
 
-Archivos entregados en los avances semanales (clases 1 a 4), conservados tal como se presentaron. **No hacen parte de la entrega del Proyecto 1**, que está en `entrega/`.
+Archivos entregados en los avances semanales, conservados tal como se presentaron.
 
 | Avance | Archivo | Contenido |
 |---|---|---|
@@ -8,6 +8,9 @@ Archivos entregados en los avances semanales (clases 1 a 4), conservados tal com
 | 2 | `fase_a_diseño_borrador.pdf`, `modelo_dimensional.dbml`, `generar_diagrama.py` | Borrador del modelo dimensional |
 | 3 | `fase_b_etl.ipynb` | ETL borrador con carga a SQLite |
 | 4 | `fase_a_eda.ipynb` | Análisis exploratorio |
+| 5 | `05_avance_proyecto.md` | Enunciado: baseline supervisado (P2/3 Fase C) |
 | — | `figuras/` | Gráficas generadas por los notebooks anteriores |
 
-Para volver a ejecutarlos, el orden es `exploracion_inicial` → `fase_b_etl` (crea `data/processed/homicidios_dw.sqlite`, ignorado por git) → `fase_a_eda`.
+Los avances 1-4 usan el dataset parcial del P1. A partir del avance 5 se usa el **dataset corregido** `data/raw/AsesinatosEnColombia2020-2025.xlsx`. El notebook entregable es `entrega/fase_c_modelos.ipynb`.
+
+Para volver a ejecutar los avances 1-4, el orden es `exploracion_inicial` → `fase_b_etl` (crea `data/processed/homicidios_dw.sqlite`, ignorado por git) → `fase_a_eda`.
