@@ -1,0 +1,47 @@
+{
+  "registros": 80181,
+  "victimas": 80321,
+  "municipios": 1037,
+  "departamentos": 33,
+  "victimas_por_anio": {
+    "2020": 12010,
+    "2021": 13685,
+    "2022": 13536,
+    "2023": 13555,
+    "2024": 13497,
+    "2025": 14038
+  },
+  "promedio_mensual_desde_2021": 1138.5,
+  "minimo_mensual": [
+    "2020-04",
+    655
+  ],
+  "maximo_mensual": [
+    "2021-05",
+    1367
+  ],
+  "mediana_diaria": 35.0,
+  "promedio_domingo": 52.2,
+  "promedio_martes": 30.2,
+  "dias_atipicos_altos": 48,
+  "dias_atipicos_altos_domingo_o_festivo": 46,
+  "municipios_50pct": 38,
+  "municipios_80pct": 201,
+  "pct_sicariato": 0.628,
+  "tasa_sicariato_arma": {
+    "BLANCA": 4.4,
+    "CONTUNDENTE": 4.5,
+    "EXPLOSIVO": 0.0,
+    "FUEGO": 80.4
+  },
+  "tasa_sicariato_region": {
+    "AMAZONIA": 62.1,
+    "ANDINA": 53.7,
+    "CARIBE": 71.4,
+    "INSULAR": 50.5,
+    "ORINOQUIA": 40.0,
+    "PACIFICA": 73.3
+  },
+  "spearman_rural_conflicto": 0.46,
+  "spearman_fuego_sicariato": 0.62
+}
