@@ -1,0 +1,4 @@
+modelo,accuracy (media ± desv.),f1 (media ± desv.),roc_auc (media ± desv.)
+Regresión logística,0.8685 ± 0.0022,0.9066 ± 0.0017,0.8886 ± 0.0036
+Random Forest,0.8817 ± 0.0026,0.9145 ± 0.0018,0.9128 ± 0.0031
+Gradient Boosting,0.8794 ± 0.0016,0.9132 ± 0.0012,0.9122 ± 0.0032

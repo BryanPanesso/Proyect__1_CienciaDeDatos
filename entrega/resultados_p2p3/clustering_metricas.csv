@@ -1,0 +1,3 @@
+,Silhouette (↑),Davies-Bouldin (↓)
+K-Means (K=3),0.3013,1.3414
+Jerárquico Ward (K=3),0.3019,1.2858
