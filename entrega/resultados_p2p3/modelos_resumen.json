@@ -1,0 +1,153 @@
+{
+  "registros_supervisados": 77011,
+  "train": 61608,
+  "test": 15403,
+  "balance_sicariato": 0.6538,
+  "n_features": 49,
+  "metricas_test": {
+    "Regresión logística": {
+      "accuracy": 0.8743,
+      "precision": 0.8524,
+      "recall": 0.9769,
+      "f1": 0.9104,
+      "roc_auc": 0.8939,
+      "recall_clase_0": 0.6806,
+      "f1_train": 0.9067,
+      "entrenamiento_s": 0.1768,
+      "prediccion_test_s": 0.0087,
+      "brecha_f1_train_test": -0.0037
+    },
+    "Random Forest": {
+      "accuracy": 0.8853,
+      "precision": 0.8718,
+      "recall": 0.9667,
+      "f1": 0.9168,
+      "roc_auc": 0.9189,
+      "recall_clase_0": 0.7314,
+      "f1_train": 0.9277,
+      "entrenamiento_s": 3.3334,
+      "prediccion_test_s": 0.0663,
+      "brecha_f1_train_test": 0.0109
+    },
+    "Gradient Boosting": {
+      "accuracy": 0.8858,
+      "precision": 0.8705,
+      "recall": 0.9696,
+      "f1": 0.9174,
+      "roc_auc": 0.9206,
+      "recall_clase_0": 0.7275,
+      "f1_train": 0.9228,
+      "entrenamiento_s": 2.6508,
+      "prediccion_test_s": 0.1146,
+      "brecha_f1_train_test": 0.0054
+    },
+    "Referencia (siempre sicariato)": {
+      "accuracy": 0.6538,
+      "precision": 0.6538,
+      "recall": 1.0,
+      "f1": 0.7907,
+      "roc_auc": 0.5,
+      "recall_clase_0": 0.0,
+      "f1_train": null,
+      "entrenamiento_s": null,
+      "prediccion_test_s": null,
+      "brecha_f1_train_test": null
+    }
+  },
+  "mejores_parametros": {
+    "Regresión logística": {
+      "C": 4.5705630998014515
+    },
+    "Random Forest": {
+      "max_depth": 28,
+      "max_features": 0.5,
+      "min_samples_leaf": 6,
+      "n_estimators": 252
+    },
+    "Gradient Boosting": {
+      "l2_regularization": 0.08967376801947965,
+      "learning_rate": 0.03416117764127045,
+      "max_iter": 493,
+      "max_leaf_nodes": 58,
+      "min_samples_leaf": 39
+    }
+  },
+  "modelo_final": "Gradient Boosting",
+  "importancia_grupos": {
+    "Sexo de la víctima": 0.0011,
+    "Víctimas del municipio en 30 días": 0.0037,
+    "Días desde el último homicidio": 0.0044,
+    "Víctimas del municipio ese día": 0.0094,
+    "Zona (urbana/rural)": 0.0125,
+    "Calendario (año, mes, día, festivo)": 0.0204,
+    "Volumen histórico del municipio": 0.0274,
+    "Departamento": 0.0831,
+    "Arma": 0.2702
+  },
+  "por_establecer": {
+    "casos": 3170,
+    "prioridad": {
+      "Baja (< 20 %)": 1467,
+      "Media": 1074,
+      "Alta (≥ 80 %)": 629
+    },
+    "sicariatos_esperados": 1254.3
+  },
+  "clustering": {
+    "K": 3,
+    "municipios": 401,
+    "silhouette_kmeans": 0.3013,
+    "davies_bouldin_kmeans": 1.3414,
+    "silhouette_ward": 0.3019,
+    "davies_bouldin_ward": 1.2858,
+    "ari_kmeans_ward": 0.699,
+    "varianza_pca_2d": 0.516,
+    "perfil": [
+      {
+        "cluster": 0,
+        "municipios": 304,
+        "victimas": 52431,
+        "mediana_victimas": 83.0,
+        "pct_rural": 59.1,
+        "pct_sicariato": 75.3,
+        "pct_conflicto": 3.9,
+        "pct_arma_fuego": 84.0,
+        "pct_femenino": 7.2,
+        "pct_fin_semana": 35.6,
+        "nombre": "Sicariato predominante",
+        "% víctimas del grupo": 70.8,
+        "ejemplos": "Cali, Barranquilla, Cartagena De Indias, Cucuta, Soledad"
+      },
+      {
+        "cluster": 1,
+        "municipios": 71,
+        "victimas": 18378,
+        "mediana_victimas": 67.0,
+        "pct_rural": 41.8,
+        "pct_sicariato": 38.6,
+        "pct_conflicto": 2.7,
+        "pct_arma_fuego": 56.4,
+        "pct_femenino": 9.5,
+        "pct_fin_semana": 41.2,
+        "nombre": "Violencia mixta: riñas y arma blanca",
+        "% víctimas del grupo": 24.8,
+        "ejemplos": "Bogota D.C., Medellin, Soacha, Bucaramanga, Villavicencio"
+      },
+      {
+        "cluster": 2,
+        "municipios": 26,
+        "victimas": 3219,
+        "mediana_victimas": 83.5,
+        "pct_rural": 81.1,
+        "pct_sicariato": 17.4,
+        "pct_conflicto": 62.8,
+        "pct_arma_fuego": 85.2,
+        "pct_femenino": 8.2,
+        "pct_fin_semana": 32.8,
+        "nombre": "Territorios de conflicto armado",
+        "% víctimas del grupo": 4.3,
+        "ejemplos": "Tibu, Tame, Ocaña, Saravena, Arauca"
+      }
+    ]
+  }
+}
