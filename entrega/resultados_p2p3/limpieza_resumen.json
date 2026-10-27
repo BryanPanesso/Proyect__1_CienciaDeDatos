@@ -1,0 +1,56 @@
+{
+  "nulos": {
+    "municipio_llave_natural": 1,
+    "sexo_moda": 2,
+    "dias_desde_ultimo_mediana": 1139,
+    "victimas_30d_knn": 1010,
+    "target_desconocido": 3170,
+    "knn_mae": 5.41,
+    "mediana_mae": 16.6
+  },
+  "outliers": {
+    "cantidad": 119,
+    "victimas_mismo_dia_muni": 10339,
+    "dias_desde_ultimo_muni": 10576,
+    "victimas_muni_30d": 12830,
+    "victimas_muni_total": 12918
+  },
+  "encoding": {
+    "one_hot_columnas": 42,
+    "categoria_base": {
+      "zona": "RURAL",
+      "sexo": "FEMENINO",
+      "categoria_arma": "BLANCA",
+      "region": "AMAZONIA",
+      "departamento": "AMAZONAS"
+    }
+  },
+  "filas": 80181,
+  "columnas": 83,
+  "victimas": 80321,
+  "duplicados_conservados": 11262,
+  "mojibake_filas": 3234,
+  "municipios_con_dos_nombres": 20,
+  "asimetria": {
+    "victimas_mismo_dia_muni": {
+      "asimetría original": 3.51,
+      "asimetría log1p": 1.48,
+      "asimetría Yeo-Johnson": 0.57
+    },
+    "dias_desde_ultimo_muni": {
+      "asimetría original": 9.0,
+      "asimetría log1p": 0.98,
+      "asimetría Yeo-Johnson": 0.25
+    },
+    "victimas_muni_30d": {
+      "asimetría original": 1.79,
+      "asimetría log1p": 0.34,
+      "asimetría Yeo-Johnson": 0.08
+    },
+    "victimas_muni_total": {
+      "asimetría original": 1.62,
+      "asimetría log1p": -0.0,
+      "asimetría Yeo-Johnson": -0.0
+    }
+  }
+}
