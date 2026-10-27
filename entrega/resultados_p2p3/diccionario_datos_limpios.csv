@@ -1,0 +1,84 @@
+columna,grupo,tipo
+fecha,identificación,datetime64[us]
+cod_depto,identificación,int16
+departamento,identificación,str
+cod_muni,identificación,int32
+municipio,identificación,str
+region,identificación,str
+zona,categóricas limpias,str
+sexo,categóricas limpias,str
+arma_medio,categóricas limpias,str
+categoria_arma,categóricas limpias,str
+modalidad,categóricas limpias,str
+categoria_modalidad,categóricas limpias,str
+tipo_delito,categóricas limpias,str
+nombre_dia,categóricas limpias,str
+nivel_violencia_muni,categóricas limpias,str
+anio,calendario,int32
+mes,calendario,int32
+dia,calendario,int32
+dia_semana,calendario,int32
+es_fin_semana,calendario,int64
+es_festivo,calendario,int64
+es_sicariato,objetivo,int64
+target_conocido,objetivo,int8
+es_feminicidio,objetivo,int64
+cantidad,numéricas originales,int16
+victimas_mismo_dia_muni,numéricas originales,int16
+dias_desde_ultimo_muni,numéricas originales,float64
+victimas_muni_30d,numéricas originales,float64
+victimas_muni_total,numéricas originales,int32
+log_victimas_mismo_dia_muni,numéricas transformadas (log1p),float32
+log_dias_desde_ultimo_muni,numéricas transformadas (log1p),float64
+log_victimas_muni_30d,numéricas transformadas (log1p),float64
+log_victimas_muni_total,numéricas transformadas (log1p),float64
+sexo_imputado,indicadores de imputación,int8
+dias_desde_ultimo_imputado,indicadores de imputación,int8
+victimas_muni_30d_imputado,indicadores de imputación,int8
+nivel_violencia_ord,encoding ordinal y cíclico,int8
+mes_sin,encoding ordinal y cíclico,float64
+mes_cos,encoding ordinal y cíclico,float64
+dia_semana_sin,encoding ordinal y cíclico,float64
+dia_semana_cos,encoding ordinal y cíclico,float64
+oh_zona_URBANA,encoding One-Hot,int8
+oh_sexo_MASCULINO,encoding One-Hot,int8
+oh_categoria_arma_CONTUNDENTE,encoding One-Hot,int8
+oh_categoria_arma_EXPLOSIVO,encoding One-Hot,int8
+oh_categoria_arma_FUEGO,encoding One-Hot,int8
+oh_region_ANDINA,encoding One-Hot,int8
+oh_region_CARIBE,encoding One-Hot,int8
+oh_region_INSULAR,encoding One-Hot,int8
+oh_region_ORINOQUIA,encoding One-Hot,int8
+oh_region_PACIFICA,encoding One-Hot,int8
+oh_departamento_ANTIOQUIA,encoding One-Hot,int8
+oh_departamento_ARAUCA,encoding One-Hot,int8
+oh_departamento_ATLANTICO,encoding One-Hot,int8
+oh_departamento_BOGOTA D.C.,encoding One-Hot,int8
+oh_departamento_BOLIVAR,encoding One-Hot,int8
+oh_departamento_BOYACA,encoding One-Hot,int8
+oh_departamento_CALDAS,encoding One-Hot,int8
+oh_departamento_CAQUETA,encoding One-Hot,int8
+oh_departamento_CASANARE,encoding One-Hot,int8
+oh_departamento_CAUCA,encoding One-Hot,int8
+oh_departamento_CESAR,encoding One-Hot,int8
+oh_departamento_CHOCO,encoding One-Hot,int8
+oh_departamento_CORDOBA,encoding One-Hot,int8
+oh_departamento_CUNDINAMARCA,encoding One-Hot,int8
+oh_departamento_GUAINIA,encoding One-Hot,int8
+oh_departamento_GUAVIARE,encoding One-Hot,int8
+oh_departamento_HUILA,encoding One-Hot,int8
+oh_departamento_LA GUAJIRA,encoding One-Hot,int8
+oh_departamento_MAGDALENA,encoding One-Hot,int8
+oh_departamento_META,encoding One-Hot,int8
+oh_departamento_NARIÑO,encoding One-Hot,int8
+oh_departamento_NORTE DE SANTANDER,encoding One-Hot,int8
+oh_departamento_PUTUMAYO,encoding One-Hot,int8
+oh_departamento_QUINDIO,encoding One-Hot,int8
+oh_departamento_RISARALDA,encoding One-Hot,int8
+oh_departamento_SAN ANDRES ISLAS,encoding One-Hot,int8
+oh_departamento_SANTANDER,encoding One-Hot,int8
+oh_departamento_SUCRE,encoding One-Hot,int8
+oh_departamento_TOLIMA,encoding One-Hot,int8
+oh_departamento_VALLE DEL CAUCA,encoding One-Hot,int8
+oh_departamento_VAUPES,encoding One-Hot,int8
+oh_departamento_VICHADA,encoding One-Hot,int8
