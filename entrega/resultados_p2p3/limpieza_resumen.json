@@ -5,15 +5,15 @@
     "dias_desde_ultimo_mediana": 1139,
     "victimas_30d_knn": 1010,
     "target_desconocido": 3170,
-    "knn_mae": 5.41,
+    "knn_mae": 5.29,
     "mediana_mae": 16.6
   },
   "outliers": {
     "cantidad": 119,
     "victimas_mismo_dia_muni": 10339,
-    "dias_desde_ultimo_muni": 10576,
+    "dias_desde_ultimo_muni": 10537,
     "victimas_muni_30d": 12830,
-    "victimas_muni_total": 12918
+    "victimas_muni_hist": 12918
   },
   "encoding": {
     "one_hot_columnas": 42,
@@ -25,6 +25,7 @@
       "departamento": "AMAZONAS"
     }
   },
+  "fecha_corte": "2024-11-18",
   "filas": 80181,
   "columnas": 83,
   "victimas": 80321,
@@ -38,18 +39,18 @@
       "asimetría Yeo-Johnson": 0.57
     },
     "dias_desde_ultimo_muni": {
-      "asimetría original": 9.0,
-      "asimetría log1p": 0.98,
+      "asimetría original": 8.78,
+      "asimetría log1p": 0.97,
       "asimetría Yeo-Johnson": 0.25
     },
     "victimas_muni_30d": {
-      "asimetría original": 1.79,
+      "asimetría original": 1.8,
       "asimetría log1p": 0.34,
       "asimetría Yeo-Johnson": 0.08
     },
-    "victimas_muni_total": {
+    "victimas_muni_hist": {
       "asimetría original": 1.62,
-      "asimetría log1p": -0.0,
+      "asimetría log1p": -0.01,
       "asimetría Yeo-Johnson": -0.0
     }
   }
