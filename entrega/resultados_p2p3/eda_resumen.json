@@ -27,20 +27,22 @@
   "dias_atipicos_altos_domingo_o_festivo": 46,
   "municipios_50pct": 38,
   "municipios_80pct": 201,
-  "pct_sicariato": 0.628,
+  "casos_modalidad_conocida": 77011,
+  "pct_sicariato": 0.6538,
+  "pct_sicariato_todas_victimas": 0.628,
   "tasa_sicariato_arma": {
-    "BLANCA": 4.4,
-    "CONTUNDENTE": 4.5,
+    "BLANCA": 4.6,
+    "CONTUNDENTE": 5.5,
     "EXPLOSIVO": 0.0,
-    "FUEGO": 80.4
+    "FUEGO": 82.6
   },
   "tasa_sicariato_region": {
-    "AMAZONIA": 62.1,
-    "ANDINA": 53.7,
-    "CARIBE": 71.4,
-    "INSULAR": 50.5,
-    "ORINOQUIA": 40.0,
-    "PACIFICA": 73.3
+    "AMAZONIA": 63.3,
+    "ANDINA": 57.0,
+    "CARIBE": 73.7,
+    "INSULAR": 66.0,
+    "ORINOQUIA": 41.4,
+    "PACIFICA": 74.9
   },
   "spearman_rural_conflicto": 0.46,
   "spearman_fuego_sicariato": 0.62
