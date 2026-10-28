@@ -1,9 +1,10 @@
 {
+  "fecha_corte": "2024-11-18",
   "robust": [
     "log_victimas_mismo_dia_muni",
     "log_dias_desde_ultimo_muni",
     "log_victimas_muni_30d",
-    "log_victimas_muni_total"
+    "log_victimas_muni_hist"
   ],
   "standard": [
     "anio",

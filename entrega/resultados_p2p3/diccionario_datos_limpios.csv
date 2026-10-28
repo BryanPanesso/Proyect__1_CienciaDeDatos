@@ -27,11 +27,11 @@ cantidad,numéricas originales,int16
 victimas_mismo_dia_muni,numéricas originales,int16
 dias_desde_ultimo_muni,numéricas originales,float64
 victimas_muni_30d,numéricas originales,float64
-victimas_muni_total,numéricas originales,int32
+victimas_muni_hist,numéricas originales,int32
 log_victimas_mismo_dia_muni,numéricas transformadas (log1p),float32
 log_dias_desde_ultimo_muni,numéricas transformadas (log1p),float64
 log_victimas_muni_30d,numéricas transformadas (log1p),float64
-log_victimas_muni_total,numéricas transformadas (log1p),float64
+log_victimas_muni_hist,numéricas transformadas (log1p),float64
 sexo_imputado,indicadores de imputación,int8
 dias_desde_ultimo_imputado,indicadores de imputación,int8
 victimas_muni_30d_imputado,indicadores de imputación,int8
