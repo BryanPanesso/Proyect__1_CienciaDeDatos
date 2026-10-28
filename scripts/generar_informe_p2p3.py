@@ -12,7 +12,7 @@ from reportlab.lib.utils import ImageReader
 from reportlab.platypus import Image, PageBreak, Paragraph, Spacer, Table, TableStyle
 
 from p2p3_pdf import (ANCHO_UTIL, DESTACADO, ENTREGA, FIG_EDA, FIG_LIMPIEZA, FIG_MODELOS, H1, H2, P, PIE, documento,
-                      encabezado, figura, leer_csv, leer_json, num, pct, tabla, vinetas)
+                      encabezado, fecha_larga, figura, leer_csv, leer_json, num, pct, tabla, vinetas)
 
 MODELOS = ["Regresión logística", "Random Forest", "Gradient Boosting"]
 
@@ -93,7 +93,9 @@ def seccion_eda(eda):
                "Figura 2. Curva de concentración: % acumulado de víctimas por municipio."),
         Paragraph("Hallazgo 2 — El contexto del hecho cambia mucho la probabilidad de sicariato", H2),
         Paragraph(
-            f"El sicariato explica el {pct(eda['pct_sicariato'])} de las víctimas. Con arma de fuego el "
+            f"El sicariato explica el {pct(eda['pct_sicariato'])} de los casos con modalidad conocida (el "
+            f"{pct(eda['pct_sicariato_todas_victimas'])} de todas las víctimas, porque 3.170 siguen «por establecer»). "
+            "Con arma de fuego el "
             f"{num(arma['FUEGO'])} % de los homicidios son sicariato; con arma blanca, el {num(arma['BLANCA'])} %. La región "
             f"también discrimina (Pacífica {num(region['PACIFICA'])} %, Orinoquía {num(region['ORINOQUIA'])} %), mientras "
             "que la zona no cambia nada por sí sola. Esto respalda el modelo supervisado.", P),
@@ -129,7 +131,9 @@ def seccion_limpieza(lim):
              "Son ciudades grandes y hechos múltiples reales; se reduce su influencia sin borrarlos"],
             ["Asimetría de hasta 9", "log1p (comparado con Yeo-Johnson)", "Sin parámetros, admite ceros, interpretable"],
             ["Categóricas", "One-Hot drop_first (nominales) · Ordinal (nivel de violencia) · seno/coseno (mes, día)",
-             "Sin órdenes falsos ni colinealidad; el municipio se resume con variables de contexto"],
+             "Sin órdenes falsos; drop_first evita la trampa de las dummies dentro de cada variable y el modelo omite "
+             "las dummies de región (combinación lineal de los departamentos); el municipio se resume con variables de "
+             "contexto"],
             ["Escalas distintas", "RobustScaler (conteos) · StandardScaler (año, nivel)",
              "Se ajustan en la Fase C solo con el train, dentro del Pipeline"],
         ], [4.2 * cm, 5.6 * cm, ANCHO_UTIL - 9.8 * cm]),
@@ -137,7 +141,9 @@ def seccion_limpieza(lim):
         Paragraph(
             "<b>Variables de contexto sin fuga:</b> como el registro casi no trae números, se construyeron las víctimas del "
             "municipio ese día, los días desde el último homicidio en el municipio, sus víctimas en los 30 días previos y "
-            "su volumen histórico. Ninguna usa la variable objetivo. El resultado es "
+            "su historial de víctimas. Ninguna usa la variable objetivo, y nada se aprende del periodo de prueba: el "
+            "historial, los cuartiles del nivel de violencia y las imputaciones se calculan solo con los casos anteriores "
+            f"a la fecha de corte del split temporal ({fecha_larga(lim['fecha_corte'])}). El resultado es "
             f"<font face='Courier'>datos_limpios.parquet</font>: {num(lim['filas'])} filas, {lim['columnas']} columnas, "
             "cero nulos y la medida de víctimas intacta.", P),
         figura(FIG_LIMPIEZA / "b1_outliers.png", ANCHO_UTIL,
@@ -157,21 +163,38 @@ def seccion_modelos(res):
     puntuados = leer_csv("puntuacion_por_establecer.csv")
     alta_por_depto = puntuados[puntuados["prob_sicariato"] >= 0.8].groupby("departamento").size().sort_values()
     depto_top, n_top = alta_por_depto.index[-1], int(alta_por_depto.iloc[-1])
+    ref = met["Referencia (siempre sicariato)"]
+    comp = res["comparacion_split"]
+    m_final, m_log = met[final], met["Regresión logística"]
+    casos_otro = res["test"] * (1 - ref["accuracy"])
+    menos_fp = round(casos_otro * (m_final["recall_clase_0"] - m_log["recall_clase_0"]), -1)
     return [
         Paragraph("4. Modelos entrenados y comparación de desempeño", H1),
         Paragraph(
             f"<b>Diseño experimental:</b> clasificación binaria con {num(res['registros_supervisados'])} registros "
-            f"({pct(res['balance_sicariato'])} sicariato). Un único train_test_split 80/20 estratificado con random_state=42 "
-            "se usa para todos los modelos. El preprocesamiento va dentro de un Pipeline, así que el escalado se aprende "
-            "solo del train. Los hiperparámetros se eligieron con RandomizedSearchCV (3 folds, ROC-AUC) solo en el train, "
-            "y la estabilidad se midió con 5 folds. <b>Todas las métricas de la tabla son del conjunto de test.</b>", P),
+            f"({pct(res['balance_sicariato'])} sicariato). Un único <b>split temporal 80/20</b> (train_test_split sin "
+            "barajar, con los casos ordenados por fecha) se usa para todos los modelos: el train va del "
+            f"{fecha_larga(res['periodo_train'][0])} al {fecha_larga(res['periodo_train'][1])} y el test, del "
+            f"{fecha_larga(res['periodo_test'][0])} al {fecha_larga(res['periodo_test'][1])}. El preprocesamiento va dentro "
+            "de un Pipeline, así que el escalado se aprende solo del train. Los hiperparámetros se eligieron con "
+            "RandomizedSearchCV (3 folds agrupados por municipio-día, ROC-AUC) solo en el train, y la estabilidad se midió "
+            "con 5 folds. <b>Todas las métricas de la tabla son del conjunto de test.</b>", P),
         tabla([["Modelo (test)", "Accuracy", "Precision", "Recall", "F1", "AUC", "Recall «otro»", "AUC en CV de 5 folds"]] +
               [[m, num(met[m]["accuracy"], 3), num(met[m]["precision"], 3), num(met[m]["recall"], 3),
                 num(met[m]["f1"], 3), num(met[m]["roc_auc"], 3), num(met[m]["recall_clase_0"], 3),
                 str(cv.loc[m].iloc[2]).replace(".", ",")] for m in MODELOS] +
-              [["Referencia: siempre «sicariato»", "0,654", "0,654", "1,000", "0,791", "0,500", "0,000", "—"]],
+              [["Referencia: siempre «sicariato»", num(ref["accuracy"], 3), num(ref["precision"], 3), "1,000",
+                num(ref["f1"], 3), "0,500", "0,000", "—"]],
               [3.7 * cm] + [1.75 * cm] * 6 + [ANCHO_UTIL - 3.7 * cm - 10.5 * cm]),
         Spacer(1, 0.2 * cm),
+        Paragraph(
+            "<b>¿Por qué un split temporal?</b> Es el uso real (entrenar con el pasado y aplicar a casos nuevos) y evita una "
+            "fuga: con un split aleatorio, el "
+            f"{pct(res['filas_test_identicas_a_train_split_aleatorio'] / res['test'])} de las filas de test son copias "
+            "exactas de filas de train (víctimas del mismo día, municipio y perfil). Con los mismos hiperparámetros, el "
+            "split aleatorio infla el ROC-AUC en "
+            + ", ".join(f"{num(100 * comp[m]['optimismo ROC-AUC'], 1)} puntos ({m.lower() if m.startswith('Reg') else m})"
+                        for m in MODELOS) + ".", P),
         figura(FIG_MODELOS / "c1_comparacion_metricas.png", ANCHO_UTIL,
                "Figura 5. Métricas de los tres modelos en el test; la línea punteada es la accuracy de la regla trivial."),
         figura(FIG_MODELOS / "c2_matrices_confusion.png", ANCHO_UTIL, "Figura 6. Matrices de confusión (test)."),
@@ -180,9 +203,13 @@ def seccion_modelos(res):
                      "Figura 8. Importancia por permutación agrupada del modelo final."), 0.42),
         Paragraph(f"Modelo elegido: {final}", H2),
         vinetas([
-            "<b>Por precisión:</b> el mejor ROC-AUC y F1 en test, con un empate técnico con Random Forest en la "
-            "validación cruzada. Supera a la regresión logística en 2,7 puntos de ROC-AUC y comete unos 250 falsos "
-            "positivos menos.",
+            "<b>Por precisión:</b> el mejor ROC-AUC, F1 y recall «otro» en test, y también el mejor ROC-AUC en la "
+            "validación cruzada. Supera a la regresión logística en "
+            f"{num(100 * (m_final['roc_auc'] - m_log['roc_auc']), 1)} puntos de ROC-AUC y comete unos {num(menos_fp)} "
+            "falsos positivos menos.",
+            "<b>Por robustez en el tiempo:</b> con un split aleatorio Random Forest parecía igual o mejor, pero en casos "
+            f"futuros pierde más ({num(comp['Random Forest']['optimismo ROC-AUC'], 3)} de AUC frente a "
+            f"{num(comp[final]['optimismo ROC-AUC'], 3)}).",
             "<b>Por generalización:</b> su brecha de F1 entre train y test es la mitad de la de Random Forest.",
             "<b>Por velocidad:</b> entrena en segundos y puntúa miles de casos en una fracción de segundo.",
             "<b>Interpretabilidad:</b> media. Se explica con importancia por permutación, y la regresión logística "
@@ -190,8 +217,8 @@ def seccion_modelos(res):
         ]),
         Paragraph(
             f"<b>¿Qué aprendió?</b> Al desordenar el arma, el ROC-AUC cae {num(imp['Arma'], 2)}; con el departamento cae "
-            f"{num(imp['Departamento'], 2)} y con el volumen histórico del municipio, "
-            f"{num(imp['Volumen histórico del municipio'], 2)}. El sexo casi no aporta una vez se conoce el arma. En la "
+            f"{num(imp['Departamento'], 2)} y con el historial del municipio, "
+            f"{num(imp['Historial del municipio'], 2)}. El sexo casi no aporta una vez se conoce el arma. En la "
             f"regresión logística, el arma de fuego multiplica las odds de sicariato por más de 100, y Arauca las reduce "
             "drásticamente, porque allí domina el conflicto armado.", P),
         figura(FIG_MODELOS / "c5_casos_por_establecer.png", ANCHO_UTIL,
@@ -240,9 +267,10 @@ def seccion_clustering(res):
     ]
 
 
-def seccion_conclusiones(res):
+def seccion_conclusiones(res, lim):
     final = res["modelo_final"]
     m = res["metricas_test"][final]
+    mejora_knn = 1 - lim["nulos"]["knn_mae"] / lim["nulos"]["mediana_mae"]
     return [
         Paragraph("6. Conclusiones y posibles mejoras", H1),
         Paragraph("Conclusiones por etapa", H2),
@@ -252,19 +280,20 @@ def seccion_conclusiones(res):
             "sicariato.",
             "<b>Limpieza:</b> el mayor problema no eran los nulos sino la codificación de textos, que partía municipios y "
             "dejaba a Nariño sin región. Se resolvió sin perder filas ni víctimas, con imputaciones justificadas y "
-            "validadas (el KNN es 67 % más preciso que la mediana) y sin fuga de información.",
-            f"<b>Modelado:</b> los tres modelos superan con amplitud a la referencia trivial. {final} es el elegido "
-            f"(accuracy {num(m['accuracy'], 3)}, F1 {num(m['f1'], 3)}, ROC-AUC {num(m['roc_auc'], 3)}), estable en la "
-            "validación cruzada y apto para puntuar casos sin modalidad. K-Means aporta una segmentación de municipios "
-            "útil para diferenciar estrategias.",
+            f"validadas (el KNN es {pct(mejora_knn)} más preciso que la mediana) y sin fuga de información: todo lo que "
+            "se aprende de los datos sale del periodo de entrenamiento.",
+            f"<b>Modelado:</b> los tres modelos superan con amplitud a la referencia trivial en casos futuros. {final} es "
+            f"el elegido (accuracy {num(m['accuracy'], 3)}, F1 {num(m['f1'], 3)}, ROC-AUC {num(m['roc_auc'], 3)}), estable "
+            "en la validación cruzada, el más robusto en el tiempo y apto para puntuar casos sin modalidad. K-Means aporta "
+            "una segmentación de municipios útil para diferenciar estrategias.",
         ]),
         Paragraph("Efectividad y limitaciones", H2),
         vinetas([
             f"El modelo detecta el {pct(m['recall'])} de los sicariatos, con una precisión del {pct(m['precision'])}. Su "
             f"debilidad es la clase «otro»: el {pct(1 - m['recall_clase_0'])} de las riñas, atracos u homicidios de "
             "conflicto se confunden con sicariato, sobre todo cuando hubo arma de fuego.",
-            "Las variables de contexto municipal usan el volumen de todo el periodo 2020-2025. Es información de los "
-            "predictores, no del target, pero para un uso en producción convendría calcularla solo con el pasado.",
+            "Las métricas vienen de un único corte temporal (el test es el periodo más reciente, con más sicariato que el "
+            "train). Repetir la evaluación con varias fechas de corte (backtesting) daría una idea de su variabilidad.",
             "La modalidad es «presunta» (preliminar), así que el target tiene ruido de etiquetado; y el análisis "
             "describe asociaciones, no causas.",
         ]),
@@ -273,17 +302,18 @@ def seccion_conclusiones(res):
             ["Línea", "Propuesta"],
             ["Más datos", "Hora del hecho, población del DANE (para tasas por 100.000 habitantes), antecedentes de la "
              "víctima y relación víctima-agresor, que separarían mejor el sicariato de las riñas con arma de fuego"],
-            ["Más features", "Historial del municipio calculado solo con el pasado (ventanas de 90 y 365 días), "
-             "presencia de grupos armados y economías ilegales"],
+            ["Más features", "Historial del municipio en ventanas móviles (90 y 365 días previos), presencia de grupos "
+             "armados y economías ilegales"],
             ["Hiperparámetros", "Búsqueda más amplia (más iteraciones u Optuna), calibración de probabilidades y ajuste "
              "del umbral de decisión según el costo de cada error"],
             ["Otros algoritmos", "LightGBM, XGBoost o CatBoost (categóricas nativas), MLP con datos escalados y "
-             "validación temporal (entrenar hasta 2024 y probar en 2025)"],
+             "backtesting con varias fechas de corte"],
             ["Clustering", "K = 4 separa el sicariato urbano del rural (Silhouette 0,22); útil si se quiere distinguir "
              "las responsabilidades de la Policía y del Ejército"],
         ], [3.2 * cm, ANCHO_UTIL - 3.2 * cm]),
         Spacer(1, 0.2 * cm),
-        Paragraph("<b>Reproducibilidad:</b> git clone, pip install -r requirements.txt y Restart &amp; Run All en "
+        Paragraph("<b>Reproducibilidad:</b> git clone (o descomprimir el zip), pip install -r requirements.txt (versiones "
+                  "fijas) y Restart &amp; Run All en "
                   "fase_a_eda, fase_b_limpieza y fase_c_modelos (en ese orden). Los PDF se regeneran con los scripts "
                   "de <font face='Courier'>scripts/</font>. El P2/3 no necesita la base de datos: parte del CSV crudo.",
                   P),
@@ -295,7 +325,7 @@ def generar():
     historia = encabezado("¿Podemos anticipar un sicariato? Modelos predictivos sobre los homicidios en Colombia",
                           "Proyecto 2/3 – Análisis, limpieza y modelado")
     historia += (seccion_contexto(eda, res) + seccion_eda(eda) + seccion_limpieza(lim) + [PageBreak()]
-                 + seccion_modelos(res) + seccion_clustering(res) + seccion_conclusiones(res))
+                 + seccion_modelos(res) + seccion_clustering(res) + seccion_conclusiones(res, lim))
     documento(ENTREGA / "informe_p2p3.pdf", "Informe final P2/3 - Grupo 1",
               "Proyecto 2/3 · Informe final – Asesinatos en Colombia 2020-2025 · Grupo 1", historia)
 

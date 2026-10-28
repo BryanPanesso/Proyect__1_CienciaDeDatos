@@ -11,13 +11,20 @@
 
 ## Instalación
 
-Python 3.10 o superior:
+Python 3.12 (los resultados de la entrega se generaron con Python 3.12.3). `requirements.txt` fija las versiones
+exactas; con otras versiones de scikit-learn o pandas las métricas pueden variar en el tercer decimal. Se recomienda
+un entorno virtual:
 
 ```bash
 git clone https://github.com/BryanPanesso/Proyect__1_CienciaDeDatos.git
 cd Proyect__1_CienciaDeDatos
+python -m venv .venv
+.venv\Scripts\activate          # Windows (en Linux/macOS: source .venv/bin/activate)
 pip install -r requirements.txt
 ```
+
+También se puede partir del zip de entrega `grupo-1-p2p3.zip`, que incluye el código (`src/`, `scripts/`) y el
+dataset crudo (`data/raw/`) para ejecutar los notebooks sin clonar el repositorio.
 
 ## Proyecto 2/3 — Análisis, limpieza y modelado
 
@@ -37,10 +44,14 @@ Después, los documentos (leen las cifras de `entrega/resultados_p2p3/`):
 python scripts/generar_documentos_fases_p2p3.py   # fase_a_hallazgos.pdf, fase_b_decisiones.pdf, fase_c_analisis_modelos.pdf
 python scripts/generar_informe_p2p3.py            # informe_p2p3.pdf (6-8 páginas)
 python scripts/generar_presentacion_p2p3.py       # presentacion.pdf (diapositivas 16:9)
-python scripts/empaquetar_entrega.py --proyecto p2p3   # grupo-1-p2p3.zip
+python scripts/empaquetar_entrega.py --proyecto p2p3 --con-codigo   # grupo-1-p2p3.zip, con src/, scripts/ y data/raw/
 ```
 
-**Resultado:** el modelo final (Gradient Boosting) logra en test una accuracy de 0,886, un F1 de 0,917 y un ROC-AUC de 0,921, frente a 0,654 de accuracy de la regla trivial. K-Means (K = 3) separa municipios de sicariato predominante, de violencia mixta y de conflicto armado.
+`--con-codigo` es necesario: los notebooks importan `src/preprocesamiento_p2.py` y leen `data/raw/asesinatos_2020_2025.csv`, así que un zip sin esas carpetas no se puede ejecutar.
+
+**Evaluación sin fuga:** el split es **temporal** (80/20 con `train_test_split(shuffle=False)` sobre los casos ordenados por fecha): train del 1-ene-2020 al 17-nov-2024 y test del 18-nov-2024 al 31-dic-2025. El historial de cada municipio y las imputaciones se calculan solo con el periodo de entrenamiento. Con un split aleatorio, el 25 % de las filas de test serían copias exactas de filas de train y el ROC-AUC saldría inflado entre 0,9 y 2,3 puntos.
+
+**Resultado:** el modelo final (Gradient Boosting) logra en test una accuracy de 0,875, un F1 de 0,912 y un ROC-AUC de 0,895, frente a 0,673 de accuracy de la regla trivial. K-Means (K = 3) separa municipios de sicariato predominante, de violencia mixta y de conflicto armado.
 
 ## Proyecto 1 — Bodega de datos, ETL y análisis descriptivo
 

@@ -18,7 +18,7 @@ from reportlab.lib.units import cm
 from reportlab.platypus import PageBreak, Paragraph, Spacer
 
 from p2p3_pdf import (ANCHO_UTIL, DESTACADO, ENTREGA, FIG_EDA, FIG_LIMPIEZA, FIG_MODELOS, H1, H2, P, documento,
-                      encabezado, figura, leer_csv, leer_json, num, pct, tabla, vinetas)
+                      encabezado, fecha_larga, figura, leer_csv, leer_json, num, pct, tabla, vinetas)
 
 
 # ---------------------------------------------------------------------------
@@ -51,7 +51,9 @@ def documento_fase_a():
                   "focalizada en unas 40 ciudades cubre la mitad del problema.", DESTACADO),
         Paragraph("Hallazgo 2. El sicariato domina y su probabilidad depende mucho del contexto del hecho", H2),
         Paragraph(
-            f"El sicariato explica el <b>{pct(eda['pct_sicariato'])}</b> de las víctimas. Con arma de fuego, el "
+            f"El sicariato explica el <b>{pct(eda['pct_sicariato'])}</b> de los {num(eda['casos_modalidad_conocida'])} "
+            f"casos con modalidad conocida (el {pct(eda['pct_sicariato_todas_victimas'])} de todas las víctimas, porque "
+            f"{num(eda['registros'] - eda['casos_modalidad_conocida'])} siguen «por establecer»). Con arma de fuego, el "
             f"{num(arma['FUEGO'])} % de los homicidios son sicariato; con arma blanca, solo el {num(arma['BLANCA'])} %. "
             f"La región también discrimina (Pacífica {num(region['PACIFICA'])} %, Orinoquía {num(region['ORINOQUIA'])} %), "
             "mientras que la zona urbana o rural no cambia nada por sí sola. Estas diferencias indican que un modelo "
@@ -117,9 +119,10 @@ def documento_fase_b():
             ["sexo (categórica nominal)", nulos["sexo_moda"], "Moda (MASCULINO)",
              "Solo 2 filas; el 92 % de las víctimas son hombres; la moda no distorsiona"],
             ["dias_desde_ultimo_muni (numérica, asimetría 9)", num(nulos["dias_desde_ultimo_mediana"]),
-             "Mediana del propio municipio y, si no existe, mediana global",
+             "Mediana del propio municipio y, si no existe, mediana global (periodo de entrenamiento)",
              "La media (24 días) se infla con los saltos de años; la mediana (4 días) es robusta"],
-            ["victimas_muni_30d (numérica de conteo)", num(nulos["victimas_30d_knn"]), "KNN (k = 5)",
+            ["victimas_muni_30d (numérica de conteo)", num(nulos["victimas_30d_knn"]),
+             "KNN (k = 5) ajustado con el periodo de entrenamiento",
              f"Validado ocultando 2.000 valores conocidos: error medio {num(nulos['knn_mae'], 1)} frente a "
              f"{num(nulos['mediana_mae'], 1)} con la mediana (−{num(100 * (1 - nulos['knn_mae'] / nulos['mediana_mae']))} %)"],
             ["es_sicariato (modalidad «POR ESTABLECER»)", num(nulos["target_desconocido"]), "No se imputa: "
@@ -129,10 +132,17 @@ def documento_fase_b():
         Spacer(1, 0.15 * cm),
         Paragraph("Cada imputación deja una columna indicadora (<font face='Courier'>*_imputado</font>) para "
                   "trazabilidad.", P),
+        Paragraph(
+            f"<b>Sin información del futuro.</b> La Fase C evalúa con un split temporal: el test son los casos desde el "
+            f"{fecha_larga(lim['fecha_corte'])}, fecha en la que se acumula el 80 % de los casos con modalidad conocida. Por "
+            "eso todo lo que se aprende de los datos se calcula solo con el periodo anterior: el historial de víctimas de "
+            "cada municipio (<i>victimas_muni_hist</i>, que reemplaza al total 2020-2025), los cuartiles del nivel de "
+            "violencia, las medianas y el KNN de la imputación. Así el conjunto de prueba no influye en ninguna variable.",
+            DESTACADO),
         Paragraph("3. Outliers: IQR y Z-score", H1),
         Paragraph(
             f"Con la regla IQR, las variables de contexto tienen entre el 13 % y el 16 % de filas atípicas "
-            f"(por ejemplo, {num(lim['outliers']['victimas_muni_total'])} en <i>victimas_muni_total</i>); el Z-score marca "
+            f"(por ejemplo, {num(lim['outliers']['victimas_muni_hist'])} en <i>victimas_muni_hist</i>); el Z-score marca "
             "menos porque supone normalidad. <b>Se decidió conservarlos todos</b>: son ciudades grandes (Bogotá, Cali, "
             "Barranquilla), hechos múltiples reales (La Modelo; los enfrentamientos de Teorama y Calamar en enero de 2025) "
             "y municipios rurales con hechos esporádicos. Eliminarlos quitaría justo los casos de mayor interés. En "
@@ -149,7 +159,9 @@ def documento_fase_b():
             ["Variables", "Encoding", "Por qué"],
             ["zona, sexo, categoria_arma, region, departamento (nominales)",
              f"One-Hot con pd.get_dummies(drop_first=True): {lim['encoding']['one_hot_columnas']} columnas",
-             "Un entero inventaría un orden falso; drop_first evita la colinealidad perfecta"],
+             "Un entero inventaría un orden falso; drop_first evita la trampa de las dummies dentro de cada variable. "
+             "La región es combinación lineal de los departamentos, así que el modelo usa solo las dummies de "
+             "departamento"],
             ["nivel_violencia_muni (BAJO < MEDIO < ALTO < MUY ALTO)", "OrdinalEncoder con el orden explícito (0-3)",
              "El orden tiene significado y cabe en una sola columna"],
             ["mes, dia_semana", "Seno y coseno", "Son cíclicas: el domingo queda junto al lunes"],
@@ -184,8 +196,16 @@ def documento_fase_c():
     clu = res["clustering"]
     modelos = ["Regresión logística", "Random Forest", "Gradient Boosting"]
     final = res["modelo_final"]
-    m_final = met[final]
+    m_final, m_log = met[final], met["Regresión logística"]
+    comp = res["comparacion_split"]
     pe = res["por_establecer"]
+    imp = res["importancia_grupos"]
+    # La accuracy de la referencia trivial es la proporción de sicariatos del test
+    casos_otro = res["test"] * (1 - met["Referencia (siempre sicariato)"]["accuracy"])
+
+    def fp(m):
+        return casos_otro * (1 - m["recall_clase_0"])
+
     historia = encabezado("Fase C — Análisis de modelos y modelo final",
                           "Proyecto 2/3 · Asesinatos en Colombia 2020-2025")
     historia += [
@@ -193,10 +213,12 @@ def documento_fase_c():
             f"<b>Problema:</b> clasificación binaria. ¿El homicidio es un sicariato (1) o no (0)? Se usan "
             f"{num(res['registros_supervisados'])} registros con modalidad conocida ({pct(res['balance_sicariato'])} "
             f"sicariato) y {res['n_features']} variables, sin la modalidad ni el tipo de delito (fuga). Hay "
-            f"<b>un único split 80/20</b> estratificado con random_state=42 ({num(res['train'])} filas de train y "
-            f"{num(res['test'])} de test) para los tres modelos. El escalado se ajusta dentro del Pipeline solo con el "
-            "train, y los hiperparámetros se eligen con RandomizedSearchCV (3 folds) <b>solo en el train</b>. Todas las "
-            "métricas son de <b>test</b>.", P),
+            f"<b>un único split temporal 80/20</b> (train_test_split sin barajar sobre los casos ordenados por fecha) para "
+            f"los tres modelos: {num(res['train'])} filas de train, del {fecha_larga(res['periodo_train'][0])} al "
+            f"{fecha_larga(res['periodo_train'][1])}, y {num(res['test'])} de test, del "
+            f"{fecha_larga(res['periodo_test'][0])} al {fecha_larga(res['periodo_test'][1])}. El escalado se ajusta dentro "
+            "del Pipeline solo con el train, y los hiperparámetros se eligen con RandomizedSearchCV (3 folds agrupados por "
+            "municipio-día) <b>solo en el train</b>. Todas las métricas son de <b>test</b>.", P),
         Paragraph("1. Tabla comparativa (conjunto de test)", H1),
         tabla([["Modelo", "Accuracy", "Precision", "Recall", "F1", "ROC-AUC", "Recall «otro»", "Brecha F1 train-test"]] +
               [[m, num(met[m]["accuracy"], 3), num(met[m]["precision"], 3), num(met[m]["recall"], 3),
@@ -211,23 +233,37 @@ def documento_fase_c():
               [[m] + [str(v).replace(".", ",") for v in cv.loc[m]] for m in modelos],
               [4.2 * cm] + [(ANCHO_UTIL - 4.2 * cm) / 3] * 3),
         Spacer(1, 0.15 * cm),
+        tabla([["¿Por qué split temporal?", "ROC-AUC split aleatorio", "ROC-AUC split temporal", "Optimismo del aleatorio"]] +
+              [[m, num(comp[m]["ROC-AUC split aleatorio"], 3), num(comp[m]["ROC-AUC split temporal"], 3),
+                "+" + num(comp[m]["optimismo ROC-AUC"], 3)] for m in modelos],
+              [4.2 * cm] + [(ANCHO_UTIL - 4.2 * cm) / 3] * 3),
+        Paragraph(
+            f"Con un split aleatorio, {pct(res['filas_test_identicas_a_train_split_aleatorio'] / res['test'])} de las filas "
+            "de test son copias exactas de filas de train (víctimas del mismo día, municipio y perfil) y las métricas "
+            "salen infladas. El split temporal mide cómo funciona el modelo con casos nuevos.", P),
         figura(FIG_MODELOS / "c2_matrices_confusion.png", ANCHO_UTIL, "Matrices de confusión en el test."),
         Paragraph(f"2. Modelo elegido: {final}", H1),
         vinetas([
-            f"<b>Precisión:</b> tiene el mejor ROC-AUC ({num(m_final['roc_auc'], 3)}) y F1 ({num(m_final['f1'], 3)}) en "
-            "test, y empata con Random Forest en la validación cruzada. Frente a la regresión logística gana 2,7 puntos de "
-            "ROC-AUC y reconoce mejor los casos que no son sicariato (recall «otro» de 0,73 frente a 0,68: unos 250 "
-            "falsos positivos menos).",
+            f"<b>Precisión:</b> tiene el mejor ROC-AUC ({num(m_final['roc_auc'], 3)}), F1 ({num(m_final['f1'], 3)}) y "
+            f"recall «otro» ({num(m_final['recall_clase_0'], 3)}) en test, y también el mejor ROC-AUC en la validación "
+            f"cruzada. Frente a la regresión logística gana "
+            f"{num(100 * (m_final['roc_auc'] - m_log['roc_auc']), 1)} puntos de ROC-AUC y comete unos "
+            f"{num(round(fp(m_log) - fp(m_final), -1))} falsos positivos menos.",
+            f"<b>Robustez en el tiempo:</b> con un split aleatorio Random Forest parecía igual o mejor, pero en casos "
+            f"futuros cae más (−{num(comp['Random Forest']['optimismo ROC-AUC'], 3)} frente a "
+            f"−{num(comp[final]['optimismo ROC-AUC'], 3)}).",
             "<b>Generalización:</b> su brecha entre train y test es la mitad de la de Random Forest.",
             "<b>Velocidad:</b> entrena en segundos y puntúa miles de casos en una fracción de segundo.",
             "<b>Interpretabilidad:</b> media. Se explica con importancia por permutación agrupada, y la regresión "
             "logística (alta interpretabilidad, odds ratios) se mantiene como modelo explicativo complementario.",
         ]),
         Paragraph(
-            "<b>¿Qué mira el modelo?</b> Al desordenar el arma, el ROC-AUC cae 0,27; con el departamento cae 0,08 y con "
-            "el volumen histórico del municipio, 0,03. El sexo de la víctima casi no aporta una vez se conoce el arma. "
-            "<b>Limitación:</b> el 27 % de los casos que no son sicariato (riñas o atracos con arma de fuego) se "
-            "confunden con él; separarlos requeriría información como la hora o la relación entre víctima y agresor.", P),
+            f"<b>¿Qué mira el modelo?</b> Al desordenar el arma, el ROC-AUC cae {num(imp['Arma'], 2)}; con el "
+            f"departamento cae {num(imp['Departamento'], 2)} y con el historial del municipio, "
+            f"{num(imp['Historial del municipio'], 2)}. El sexo de la víctima casi no aporta una vez se conoce el arma. "
+            f"<b>Limitación:</b> el {pct(1 - m_final['recall_clase_0'])} de los casos que no son sicariato (riñas o atracos "
+            "con arma de fuego) se confunden con él; separarlos requeriría información como la hora o la relación entre "
+            "víctima y agresor.", P),
         figura(FIG_MODELOS / "c4_importancia_variables.png", ANCHO_UTIL * 0.8,
                "Importancia por permutación agrupada del modelo final."),
         Paragraph(

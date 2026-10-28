@@ -14,10 +14,16 @@ from reportlab.lib.utils import ImageReader
 from reportlab.pdfgen import canvas
 from reportlab.platypus import Frame, Paragraph
 
-from p2p3_pdf import (ENTREGA, FIG_EDA, FIG_LIMPIEZA, FIG_MODELOS, INTEGRANTES, RAIZ, fecha_hoy, leer_json, num,
-                      pct)
+from p2p3_pdf import (ENTREGA, FIG_EDA, FIG_LIMPIEZA, FIG_MODELOS, INTEGRANTES, MESES, RAIZ, fecha_hoy, leer_json,
+                      num, pct)
 
 ANCHO, ALTO = 33.867 * cm, 19.05 * cm
+
+
+def fecha_corta(iso):
+    """'2024-11-17' → '17-nov-2024'."""
+    anio, mes, dia = iso.split("-")
+    return f"{int(dia)}-{MESES[int(mes) - 1][:3]}-{anio}"
 AZUL, ROJO, GRIS = colors.HexColor("#1F4E79"), colors.HexColor("#C00000"), colors.HexColor("#595959")
 TEXTO = ParagraphStyle("Texto", fontName="Helvetica", fontSize=17, leading=23, textColor=colors.HexColor("#222222"),
                        spaceAfter=9, bulletFontSize=17, leftIndent=18, bulletIndent=0)
@@ -84,6 +90,7 @@ class Presentacion:
 def generar():
     eda, lim, res = leer_json("eda_resumen.json"), leer_json("limpieza_resumen.json"), leer_json("modelos_resumen.json")
     met, final, clu, pe = res["metricas_test"], res["modelo_final"], res["clustering"], res["por_establecer"]
+    comp = res["comparacion_split"]
     m = met[final]
     s = Presentacion(ENTREGA / "presentacion.pdf")
 
@@ -120,7 +127,7 @@ def generar():
     ], 1.5 * cm, ALTO - 3.4 * cm, 17.5 * cm, 13 * cm)
     for i, (valor, etiqueta, color) in enumerate([
         (num(eda["registros"]), "registros", AZUL), (num(eda["victimas"]), "víctimas", AZUL),
-        (num(eda["municipios"]), "municipios", AZUL), (pct(eda["pct_sicariato"]), "son sicariato", ROJO)]):
+        (num(eda["municipios"]), "municipios", AZUL), (pct(eda["pct_sicariato"]), "sicariato (modalidad conocida)", ROJO)]):
         s.cifra(20.2 * cm + (i % 2) * 6.4 * cm, 10.8 * cm - (i // 2) * 3.8 * cm, valor, etiqueta, color, 6 * cm)
 
     # 3. EDA: estancada y concentrada
@@ -169,7 +176,7 @@ def generar():
         "<b>Encoding:</b> One-Hot con drop_first (nominales) · Ordinal (nivel de violencia del municipio) · seno/coseno "
         "(mes, día de la semana).",
         "<b>Escalado:</b> RobustScaler (conteos) y StandardScaler (año, nivel). <b>Sin fuga:</b> se ajusta dentro del "
-        "Pipeline, solo con el train.",
+        "Pipeline, solo con el train; el historial del municipio y la imputación usan solo el periodo de entrenamiento.",
     ], 1.5 * cm, ALTO - 3.2 * cm, ANCHO - 3 * cm, 9 * cm, TEXTO_CHICO)
     s.imagen(FIG_LIMPIEZA / "b3_escaladores.png", 1.5 * cm, 1.3 * cm, ANCHO - 3 * cm, 6.6 * cm)
 
@@ -178,8 +185,8 @@ def generar():
     cajas = [
         ("Datos", f"{num(res['registros_supervisados'])} casos con modalidad conocida · {res['n_features']} variables "
                   "· sin modalidad ni tipo de delito (fuga)"),
-        ("Split único", f"80/20 estratificado, random_state=42 · {num(res['train'])} train / {num(res['test'])} test · "
-                        "el mismo para los 3 modelos"),
+        ("Split temporal", f"80/20 por fecha · train hasta {fecha_corta(res['periodo_train'][1])}, test desde "
+                           f"{fecha_corta(res['periodo_test'][0])} · el mismo para los 3 modelos"),
         ("Pipeline", "ColumnTransformer (Robust + Standard) ajustado solo con el train"),
         ("Ajuste", "RandomizedSearchCV con 3 folds solo en el train · estabilidad con CV de 5 folds"),
         ("Evaluación", "Solo en TEST: accuracy, precision, recall, F1, ROC-AUC y matriz de confusión"),
@@ -234,7 +241,9 @@ def generar():
     imp = res["importancia_grupos"]
     s.diapositiva(f"Modelo final: {final}", "Fase C · Elección")
     s.vinetas([
-        "<b>Precisión:</b> el mejor AUC y F1 en test; empata con Random Forest en la CV.",
+        "<b>Precisión:</b> el mejor AUC, F1 y recall «otro» en test, y el mejor AUC en la CV.",
+        f"<b>Robustez:</b> con split aleatorio Random Forest parecía igual; en casos futuros pierde más "
+        f"(−{num(comp['Random Forest']['optimismo ROC-AUC'], 3)} frente a −{num(comp[final]['optimismo ROC-AUC'], 3)}).",
         "<b>Generalización:</b> la mitad de la brecha train-test de Random Forest.",
         "<b>Velocidad:</b> entrena en segundos y puntúa miles de casos al instante.",
         "<b>Interpretabilidad:</b> media. Se explica con importancia por permutación y la logística queda como modelo "
@@ -275,9 +284,9 @@ def generar():
     c.drawString(18 * cm, ALTO - 3.9 * cm, "Mejoras")
     s.vinetas([
         "<b>Más datos:</b> hora del hecho, población (tasas) y relación víctima-agresor.",
-        "<b>Más features:</b> historial municipal calculado solo con el pasado.",
+        "<b>Más features:</b> historial municipal en ventanas móviles (90 y 365 días).",
         "<b>Hiperparámetros:</b> búsqueda más amplia, calibración y ajuste del umbral.",
-        "<b>Otros algoritmos:</b> LightGBM o CatBoost y validación temporal (2025 como test).",
+        "<b>Otros algoritmos:</b> LightGBM o CatBoost, y backtesting con varias fechas de corte.",
     ], 18 * cm, ALTO - 4.4 * cm, 14.3 * cm, 10 * cm, TEXTO_CHICO)
     s.mensaje("Del P1 al P2/3: de describir la violencia a anticiparla y segmentarla.", y=2.0 * cm)
 
