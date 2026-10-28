@@ -70,11 +70,19 @@ def pct(valor, decimales: int = 0) -> str:
     return f"{num(100 * valor, decimales)} %"
 
 
+MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre",
+         "noviembre", "diciembre"]
+
+
 def fecha_hoy() -> str:
-    meses = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre",
-             "noviembre", "diciembre"]
     hoy = date.today()
-    return f"{meses[hoy.month - 1]} de {hoy.year}"
+    return f"{MESES[hoy.month - 1]} de {hoy.year}"
+
+
+def fecha_larga(iso: str) -> str:
+    """'2024-11-18' → '18 de noviembre de 2024'."""
+    f = date.fromisoformat(iso)
+    return f"{f.day} de {MESES[f.month - 1]} de {f.year}"
 
 
 def tabla(datos, anchos, zebra=True, alinear_derecha_desde=None):
