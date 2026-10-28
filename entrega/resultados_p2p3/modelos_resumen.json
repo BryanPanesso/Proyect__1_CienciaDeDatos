@@ -2,50 +2,84 @@
   "registros_supervisados": 77011,
   "train": 61608,
   "test": 15403,
+  "split": "temporal",
+  "fecha_corte": "2024-11-18",
+  "periodo_train": [
+    "2020-01-01",
+    "2024-11-17"
+  ],
+  "periodo_test": [
+    "2024-11-18",
+    "2025-12-31"
+  ],
+  "comparacion_split": {
+    "Regresión logística": {
+      "ROC-AUC split aleatorio": 0.8825,
+      "ROC-AUC split temporal": 0.8738,
+      "F1 split aleatorio": 0.906,
+      "F1 split temporal": 0.9091,
+      "optimismo ROC-AUC": 0.0087
+    },
+    "Random Forest": {
+      "ROC-AUC split aleatorio": 0.9113,
+      "ROC-AUC split temporal": 0.8885,
+      "F1 split aleatorio": 0.9122,
+      "F1 split temporal": 0.9116,
+      "optimismo ROC-AUC": 0.0228
+    },
+    "Gradient Boosting": {
+      "ROC-AUC split aleatorio": 0.9089,
+      "ROC-AUC split temporal": 0.8955,
+      "F1 split aleatorio": 0.9116,
+      "F1 split temporal": 0.9121,
+      "optimismo ROC-AUC": 0.0134
+    }
+  },
+  "filas_test_identicas_a_train_split_aleatorio": 3869,
   "balance_sicariato": 0.6538,
   "n_features": 49,
   "metricas_test": {
     "Regresión logística": {
-      "accuracy": 0.8743,
-      "precision": 0.8524,
-      "recall": 0.9769,
-      "f1": 0.9104,
-      "roc_auc": 0.8939,
-      "recall_clase_0": 0.6806,
-      "f1_train": 0.9067,
-      "entrenamiento_s": 0.1768,
-      "prediccion_test_s": 0.0087,
-      "brecha_f1_train_test": -0.0037
+      "accuracy": 0.8682,
+      "precision": 0.8481,
+      "recall": 0.9796,
+      "f1": 0.9091,
+      "roc_auc": 0.8738,
+      "recall_clase_0": 0.6387,
+      "f1_train": 0.9069,
+      "entrenamiento_s": 0.1215,
+      "prediccion_test_s": 0.0074,
+      "brecha_f1_train_test": -0.0023
     },
     "Random Forest": {
-      "accuracy": 0.8853,
-      "precision": 0.8718,
-      "recall": 0.9667,
-      "f1": 0.9168,
-      "roc_auc": 0.9189,
-      "recall_clase_0": 0.7314,
-      "f1_train": 0.9277,
-      "entrenamiento_s": 3.3334,
-      "prediccion_test_s": 0.0663,
-      "brecha_f1_train_test": 0.0109
+      "accuracy": 0.8734,
+      "precision": 0.8604,
+      "recall": 0.9692,
+      "f1": 0.9116,
+      "roc_auc": 0.8885,
+      "recall_clase_0": 0.6761,
+      "f1_train": 0.9211,
+      "entrenamiento_s": 1.4827,
+      "prediccion_test_s": 0.0762,
+      "brecha_f1_train_test": 0.0095
     },
     "Gradient Boosting": {
-      "accuracy": 0.8858,
-      "precision": 0.8705,
-      "recall": 0.9696,
-      "f1": 0.9174,
-      "roc_auc": 0.9206,
-      "recall_clase_0": 0.7275,
-      "f1_train": 0.9228,
-      "entrenamiento_s": 2.6508,
-      "prediccion_test_s": 0.1146,
-      "brecha_f1_train_test": 0.0054
+      "accuracy": 0.8747,
+      "precision": 0.864,
+      "recall": 0.966,
+      "f1": 0.9121,
+      "roc_auc": 0.8955,
+      "recall_clase_0": 0.6868,
+      "f1_train": 0.9167,
+      "entrenamiento_s": 1.5112,
+      "prediccion_test_s": 0.0416,
+      "brecha_f1_train_test": 0.0046
     },
     "Referencia (siempre sicariato)": {
-      "accuracy": 0.6538,
-      "precision": 0.6538,
+      "accuracy": 0.6731,
+      "precision": 0.6731,
       "recall": 1.0,
-      "f1": 0.7907,
+      "f1": 0.8046,
       "roc_auc": 0.5,
       "recall_clase_0": 0.0,
       "f1_train": null,
@@ -56,42 +90,42 @@
   },
   "mejores_parametros": {
     "Regresión logística": {
-      "C": 4.5705630998014515
+      "C": 21.42302175774105
     },
     "Random Forest": {
       "max_depth": 28,
-      "max_features": 0.5,
-      "min_samples_leaf": 6,
-      "n_estimators": 252
+      "max_features": "sqrt",
+      "min_samples_leaf": 5,
+      "n_estimators": 302
     },
     "Gradient Boosting": {
-      "l2_regularization": 0.08967376801947965,
-      "learning_rate": 0.03416117764127045,
-      "max_iter": 493,
-      "max_leaf_nodes": 58,
-      "min_samples_leaf": 39
+      "l2_regularization": 0.01583371833901206,
+      "learning_rate": 0.03340311109268974,
+      "max_iter": 337,
+      "max_leaf_nodes": 30,
+      "min_samples_leaf": 24
     }
   },
   "modelo_final": "Gradient Boosting",
   "importancia_grupos": {
     "Sexo de la víctima": 0.0011,
-    "Víctimas del municipio en 30 días": 0.0037,
-    "Días desde el último homicidio": 0.0044,
-    "Víctimas del municipio ese día": 0.0094,
-    "Zona (urbana/rural)": 0.0125,
-    "Calendario (año, mes, día, festivo)": 0.0204,
-    "Volumen histórico del municipio": 0.0274,
-    "Departamento": 0.0831,
-    "Arma": 0.2702
+    "Días desde el último homicidio": 0.0012,
+    "Víctimas del municipio en 30 días": 0.005,
+    "Calendario (año, mes, día, festivo)": 0.0056,
+    "Víctimas del municipio ese día": 0.008,
+    "Zona (urbana/rural)": 0.0122,
+    "Historial del municipio": 0.022,
+    "Departamento": 0.0804,
+    "Arma": 0.2646
   },
   "por_establecer": {
     "casos": 3170,
     "prioridad": {
-      "Baja (< 20 %)": 1467,
-      "Media": 1074,
-      "Alta (≥ 80 %)": 629
+      "Baja (< 20 %)": 1504,
+      "Media": 1029,
+      "Alta (≥ 80 %)": 637
     },
-    "sicariatos_esperados": 1254.3
+    "sicariatos_esperados": 1254.6
   },
   "clustering": {
     "K": 3,
