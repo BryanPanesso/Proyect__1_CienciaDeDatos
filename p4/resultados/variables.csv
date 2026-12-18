@@ -1,0 +1,17 @@
+,tipo,grupo,nulos,valores distintos
+zona,str,categórica,0,2
+sexo,str,categórica,2,2
+categoria_arma,str,categórica,0,4
+departamento,str,categórica,0,33
+victimas_mismo_dia_muni,int16,conteo (asimétrico),0,17
+dias_desde_ultimo_muni,float64,conteo (asimétrico),1064,707
+victimas_muni_30d,float64,conteo (asimétrico),986,164
+victimas_muni_hist,int32,conteo (asimétrico),0,196
+anio,int32,ordinal,0,6
+nivel_violencia_ord,int8,ordinal,0,4
+es_fin_semana,int64,binaria / cíclica,0,2
+es_festivo,int64,binaria / cíclica,0,2
+mes_sin,float64,binaria / cíclica,0,11
+mes_cos,float64,binaria / cíclica,0,11
+dia_semana_sin,float64,binaria / cíclica,0,7
+dia_semana_cos,float64,binaria / cíclica,0,7

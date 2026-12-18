@@ -1,0 +1,56 @@
+,0
+departamento_ARAUCA,0.004
+categoria_arma_EXPLOSIVO,0.063
+departamento_GUAVIARE,0.153
+categoria_arma_BLANCA,0.286
+categoria_arma_CONTUNDENTE,0.31
+departamento_BOYACA,0.324
+departamento_SANTANDER,0.336
+departamento_HUILA,0.361
+departamento_CALDAS,0.378
+zona_RURAL,0.4
+sexo_FEMENINO,0.418
+departamento_SAN ANDRES ISLAS,0.442
+departamento_NORTE DE SANTANDER,0.457
+sexo_MASCULINO,0.563
+zona_URBANA,0.589
+es_festivo,0.674
+victimas_muni_hist,0.687
+missingindicator_dias_desde_ultimo_muni,0.728
+departamento_BOLIVAR,0.789
+victimas_mismo_dia_muni,0.796
+es_fin_semana,0.807
+departamento_VAUPES,0.855
+departamento_CASANARE,0.856
+dias_desde_ultimo_muni,0.935
+mes_sin,0.943
+departamento_CUNDINAMARCA,0.956
+dia_semana_cos,0.959
+departamento_TOLIMA,0.972
+dia_semana_sin,0.981
+mes_cos,1.017
+departamento_CESAR,1.061
+missingindicator_victimas_muni_30d,1.074
+victimas_muni_30d,1.099
+departamento_PUTUMAYO,1.1
+departamento_VICHADA,1.14
+departamento_META,1.141
+departamento_BOGOTA D.C.,1.221
+anio,1.233
+nivel_violencia_ord,1.237
+departamento_GUAINIA,1.266
+departamento_LA GUAJIRA,1.27
+departamento_ATLANTICO,1.479
+departamento_CAQUETA,1.625
+departamento_NARIÑO,1.729
+departamento_QUINDIO,1.757
+departamento_CAUCA,1.857
+departamento_RISARALDA,1.919
+departamento_MAGDALENA,2.045
+departamento_AMAZONAS,2.108
+departamento_VALLE DEL CAUCA,2.635
+departamento_ANTIOQUIA,3.305
+departamento_CHOCO,3.561
+departamento_SUCRE,3.913
+departamento_CORDOBA,5.581
+categoria_arma_FUEGO,41.909

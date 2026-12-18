@@ -1,0 +1,10 @@
+modelo,hiperparámetro,valores probados,seleccionado
+Regresión logística,C,"0.01, 0.1, 1, 10, 100",10
+Regresión logística,class_weight,"None, balanced",balanced
+Random Forest,max_depth,"12, 24, None",None
+Random Forest,min_samples_leaf,"1, 5",5
+Random Forest,max_features,"sqrt, 0.3",sqrt
+Gradient Boosting,learning_rate,"0.03, 0.1",0.1
+Gradient Boosting,max_iter,"200, 400",400
+Gradient Boosting,max_leaf_nodes,"15, 31, 63",15
+Gradient Boosting,min_samples_leaf,"20, 50",20

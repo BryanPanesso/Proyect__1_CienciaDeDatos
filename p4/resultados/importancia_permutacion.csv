@@ -1,0 +1,17 @@
+,caida_auc,desv
+mes_sin,-0.0006,0.0001
+anio,0.0,0.0
+nivel_violencia_ord,0.0,0.0
+dia_semana_sin,0.0004,0.0001
+es_fin_semana,0.0004,0.0001
+mes_cos,0.0006,0.0002
+sexo,0.001,0.0002
+dias_desde_ultimo_muni,0.0015,0.0003
+es_festivo,0.0015,0.0001
+dia_semana_cos,0.0016,0.0002
+victimas_muni_30d,0.0044,0.0005
+victimas_mismo_dia_muni,0.008,0.0008
+zona,0.0126,0.001
+victimas_muni_hist,0.0213,0.0009
+departamento,0.0818,0.0019
+categoria_arma,0.2611,0.0024
