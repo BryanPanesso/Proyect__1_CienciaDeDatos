@@ -16,6 +16,7 @@ venv/
 data/processed/
 grupo-*-p1.zip
 grupo-*-p2p3.zip
+p4/grupo-*-p4-codigo.zip
 
 # Editores y sistema
 .vscode/

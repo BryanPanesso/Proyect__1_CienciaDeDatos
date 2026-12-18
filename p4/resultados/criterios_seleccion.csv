@@ -1,0 +1,4 @@
+modelo,ROC-AUC CV (media ± desv.),ROC-AUC test,F1 test,Recall «otra» test,Brecha AUC train − CV,Entrenar (s),Interpretabilidad
+Regresión logística,0.894 ± 0.004,0.874,0.907,0.673,0.001,0.4,"Alta (coeficientes, odds ratios)"
+Random Forest,0.906 ± 0.003,0.888,0.913,0.679,0.063,1.2,Media (importancias)
+Gradient Boosting,0.910 ± 0.003,0.896,0.913,0.695,0.031,1.6,Media (importancias)

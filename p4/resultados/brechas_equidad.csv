@@ -1,0 +1,5 @@
+atributo,brecha_TPR,brecha_FPR,brecha_AUC,razon_paridad,brecha_prevalencia_real
+Sexo,0.02,0.086,0.024,0.791,0.165
+Zona,0.041,0.077,0.021,0.93,0.082
+Región,0.064,0.276,0.087,0.662,0.265
+Nivel de violencia del municipio,0.265,0.164,0.038,0.429,0.411

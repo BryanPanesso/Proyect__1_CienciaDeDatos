@@ -1,0 +1,47 @@
+modelo,parametros,mean_test_roc_auc,std_test_roc_auc,mean_train_roc_auc,rank_test_roc_auc,mean_fit_time
+Gradient Boosting,"learning_rate=0.1, max_iter=400, max_leaf_nodes=15, min_samples_leaf=20",0.9098,0.0029,0.9408,1,1.2046
+Gradient Boosting,"learning_rate=0.03, max_iter=400, max_leaf_nodes=63, min_samples_leaf=50",0.9097,0.0021,0.9464,2,2.5819
+Gradient Boosting,"learning_rate=0.1, max_iter=200, max_leaf_nodes=31, min_samples_leaf=20",0.9096,0.0026,0.9429,3,0.8743
+Gradient Boosting,"learning_rate=0.1, max_iter=400, max_leaf_nodes=15, min_samples_leaf=50",0.9096,0.0024,0.9383,4,1.2284
+Gradient Boosting,"learning_rate=0.03, max_iter=400, max_leaf_nodes=63, min_samples_leaf=20",0.9096,0.0023,0.949,5,2.6848
+Gradient Boosting,"learning_rate=0.1, max_iter=200, max_leaf_nodes=31, min_samples_leaf=50",0.9095,0.0026,0.9411,6,0.9162
+Gradient Boosting,"learning_rate=0.1, max_iter=200, max_leaf_nodes=15, min_samples_leaf=50",0.9094,0.0024,0.9261,7,0.7122
+Gradient Boosting,"learning_rate=0.03, max_iter=200, max_leaf_nodes=63, min_samples_leaf=20",0.9093,0.0025,0.9332,8,1.423
+Gradient Boosting,"learning_rate=0.03, max_iter=200, max_leaf_nodes=63, min_samples_leaf=50",0.9093,0.0023,0.9314,9,1.577
+Gradient Boosting,"learning_rate=0.03, max_iter=400, max_leaf_nodes=31, min_samples_leaf=50",0.9093,0.0024,0.931,10,1.9253
+Gradient Boosting,"learning_rate=0.1, max_iter=200, max_leaf_nodes=15, min_samples_leaf=20",0.9092,0.0025,0.9274,11,0.7067
+Gradient Boosting,"learning_rate=0.03, max_iter=400, max_leaf_nodes=31, min_samples_leaf=20",0.909,0.0027,0.9318,12,1.8285
+Gradient Boosting,"learning_rate=0.1, max_iter=200, max_leaf_nodes=63, min_samples_leaf=50",0.9086,0.0021,0.9594,13,1.2541
+Gradient Boosting,"learning_rate=0.1, max_iter=200, max_leaf_nodes=63, min_samples_leaf=20",0.9084,0.0029,0.9623,14,1.2261
+Gradient Boosting,"learning_rate=0.1, max_iter=400, max_leaf_nodes=31, min_samples_leaf=50",0.9084,0.003,0.9568,15,1.7059
+Gradient Boosting,"learning_rate=0.03, max_iter=400, max_leaf_nodes=15, min_samples_leaf=50",0.9081,0.0022,0.9185,16,1.4528
+Gradient Boosting,"learning_rate=0.03, max_iter=200, max_leaf_nodes=31, min_samples_leaf=50",0.908,0.0023,0.9201,17,1.0121
+Gradient Boosting,"learning_rate=0.03, max_iter=400, max_leaf_nodes=15, min_samples_leaf=20",0.9078,0.0026,0.9193,18,1.4429
+Gradient Boosting,"learning_rate=0.1, max_iter=400, max_leaf_nodes=31, min_samples_leaf=20",0.9078,0.0025,0.9601,19,1.5457
+Gradient Boosting,"learning_rate=0.03, max_iter=200, max_leaf_nodes=31, min_samples_leaf=20",0.9078,0.0026,0.9208,20,1.0232
+Gradient Boosting,"learning_rate=0.1, max_iter=400, max_leaf_nodes=63, min_samples_leaf=20",0.9056,0.0027,0.9803,21,2.3474
+Gradient Boosting,"learning_rate=0.1, max_iter=400, max_leaf_nodes=63, min_samples_leaf=50",0.9053,0.0021,0.9764,22,2.4083
+Gradient Boosting,"learning_rate=0.03, max_iter=200, max_leaf_nodes=15, min_samples_leaf=20",0.9051,0.0025,0.9111,23,0.8043
+Gradient Boosting,"learning_rate=0.03, max_iter=200, max_leaf_nodes=15, min_samples_leaf=50",0.9051,0.0023,0.9108,24,0.8022
+Random Forest,"max_depth=None, max_features=sqrt, min_samples_leaf=5",0.906,0.0033,0.9686,1,0.9054
+Random Forest,"max_depth=24, max_features=0.3, min_samples_leaf=5",0.9057,0.0028,0.9659,2,1.3498
+Random Forest,"max_depth=24, max_features=sqrt, min_samples_leaf=5",0.9057,0.003,0.9556,3,0.9479
+Random Forest,"max_depth=None, max_features=0.3, min_samples_leaf=5",0.9055,0.0031,0.9797,4,1.4764
+Random Forest,"max_depth=24, max_features=0.3, min_samples_leaf=1",0.9026,0.0021,0.991,5,1.4251
+Random Forest,"max_depth=24, max_features=sqrt, min_samples_leaf=1",0.9013,0.0032,0.9919,6,0.9723
+Random Forest,"max_depth=12, max_features=0.3, min_samples_leaf=1",0.9011,0.0026,0.9262,7,1.0427
+Random Forest,"max_depth=12, max_features=0.3, min_samples_leaf=5",0.9009,0.0026,0.9205,8,1.046
+Random Forest,"max_depth=12, max_features=sqrt, min_samples_leaf=1",0.9001,0.0035,0.9259,9,0.7887
+Random Forest,"max_depth=12, max_features=sqrt, min_samples_leaf=5",0.8997,0.0037,0.9166,10,0.7628
+Random Forest,"max_depth=None, max_features=0.3, min_samples_leaf=1",0.8991,0.0033,0.9985,11,1.5673
+Random Forest,"max_depth=None, max_features=sqrt, min_samples_leaf=1",0.8978,0.0034,0.9985,12,1.0116
+Regresión logística,"C=10, class_weight=balanced",0.8937,0.0035,0.8948,1,2.6463
+Regresión logística,"C=100, class_weight=balanced",0.8937,0.0035,0.8948,2,2.1793
+Regresión logística,"C=1, class_weight=balanced",0.8936,0.0035,0.8947,3,2.3792
+Regresión logística,"C=100, class_weight=None",0.8935,0.0036,0.8946,4,2.7961
+Regresión logística,"C=10, class_weight=None",0.8935,0.0036,0.8946,5,2.7289
+Regresión logística,"C=1, class_weight=None",0.8935,0.0035,0.8946,6,2.8336
+Regresión logística,"C=0.1, class_weight=balanced",0.8934,0.0035,0.8944,7,2.6512
+Regresión logística,"C=0.1, class_weight=None",0.8933,0.0035,0.8943,8,2.2685
+Regresión logística,"C=0.01, class_weight=balanced",0.8917,0.0035,0.8925,9,1.7683
+Regresión logística,"C=0.01, class_weight=None",0.8913,0.0036,0.8921,10,1.4181

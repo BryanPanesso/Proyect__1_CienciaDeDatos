@@ -1,0 +1,4 @@
+modelo,ROC-AUC StratifiedKFold,ROC-AUC StratifiedGroupKFold,optimismo (puntos de AUC)
+Regresión logística,0.894 ± 0.002,0.894 ± 0.004,0.03
+Random Forest,0.915 ± 0.002,0.906 ± 0.003,0.91
+Gradient Boosting,0.916 ± 0.002,0.910 ± 0.003,0.58
